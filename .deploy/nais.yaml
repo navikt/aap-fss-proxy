@@ -24,6 +24,11 @@ spec:
             tenant: {{tenant}}
     port: 8080
     image: {{image}}
+    startup:
+        path: /actuator/health/liveness
+        initialDelay: 25
+        periodSeconds: 5
+        failureThreshold: 8
     liveness:
         path: /actuator/health/liveness
         initialDelay: 60
